@@ -1,0 +1,41 @@
+
+=== 1. Who am I? ===
+uid=0(root) gid=0(root) groups=0(root)
+
+=== 2. Create a file. The owner is me, so the owner decides who gets access (DAC). ===
+-rw-r--r-- 1 root root 14 Dec 27 06:30 grades.txt
+
+=== 3. chmod 600: owner read+write, nobody else gets anything ===
+-rw------- 1 root root 14 Dec 27 06:30 grades.txt
+
+=== 4. chmod 640: owner read+write, group read, others nothing ===
+-rw-r----- 1 root root 14 Dec 27 06:30 grades.txt
+
+=== 5. chmod 644: everyone can read ===
+-rw-r--r-- 1 root root 14 Dec 27 06:30 grades.txt
+
+=== 6. Same thing with letters: remove read for others ===
+-rw-r----- 1 root root 14 Dec 27 06:30 grades.txt
+
+=== 7. A script needs the execute bit (x). chmod 750 = owner all, group read+execute ===
+-rw-r--r-- 1 root root 21 Dec 27 06:30 run.sh
+-rwxr-x--- 1 root root 21 Dec 27 06:30 run.sh
+hello
+
+=== 8. Try to read the file as a different user (needs sudo, skipped if not available) ===
+As user 'nobody' (running as root, so we switch user with setpriv):
+cat: grades.txt: Permission denied
+-> denied, as expected
+
+=== 9. chown changes the owner (needs root, skipped if not root) ===
+-rw------- 1 nobody nogroup 14 Dec 27 06:30 grades.txt
+
+=== 10. Apply the same idea to this project: keep the database private ===
+drwxr-x--- 2 root root 4096 Dec 27 06:29 /home/claude/os_security_php/data
+-rw-r----- 1 root root 16384 Dec 27 06:29 /home/claude/os_security_php/data/app.db
+
+=== 11. MAC on Linux (SELinux / AppArmor) - what is active on this machine? ===
+Neither SELinux nor AppArmor tools found here.
+Idea to explain in the report: with MAC the SYSTEM policy decides, and a file owner cannot override it.
+
+Demo finished.

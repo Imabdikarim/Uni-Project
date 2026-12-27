@@ -1,0 +1,257 @@
+:root {
+  color-scheme: dark;
+  --bg: #101713;
+  --surface: #192a20;
+  --green: #36b875;
+  --muted: #a9c2b2;
+  --border: #35513f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: #edf7f0;
+  line-height: 1.6;
+}
+nav {
+  background: #145638;
+  padding: 16px 5%;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #28774f;
+}
+nav b {
+  margin-right: 16px;
+  letter-spacing: 0.3px;
+}
+nav a,
+nav .link {
+  color: #edf7f0;
+  text-decoration: none;
+}
+nav a:hover {
+  color: #a5f4c4;
+}
+nav .right {
+  margin-left: auto;
+  color: #d0ead9;
+  font-size: 0.9rem;
+}
+main {
+  max-width: 1080px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: 1.8rem;
+}
+h3 {
+  font-size: 1.15rem;
+  margin-top: 24px;
+}
+a {
+  color: #80e5a8;
+}
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  max-width: 880px;
+  margin: 65px auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.auth-brand {
+  background: #176b45;
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-brand h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 18px 0 8px;
+}
+.auth-brand p {
+  color: #d0ead9;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #a5f4c4;
+  border-radius: 18px;
+  color: #a5f4c4;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+small {
+  font-size: 0.75rem;
+  letter-spacing: 1.6px;
+  color: #c2ead2;
+  font-weight: bold;
+}
+.auth-layout .card {
+  border: 0;
+  border-radius: 0;
+  padding: 40px;
+  background: #131e17;
+}
+label {
+  display: block;
+  margin: 18px 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+input,
+select {
+  font: inherit;
+  color: #edf7f0;
+  background: #101b14;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  max-width: 100%;
+}
+label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #80e5a8;
+  outline-offset: 2px;
+}
+button {
+  font: inherit;
+  font-weight: bold;
+  background: var(--green);
+  color: #07190f;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+button:hover {
+  background: #64d99a;
+}
+.auth-layout button {
+  width: 100%;
+  margin-top: 5px;
+}
+button.link {
+  background: #103e2a;
+  border: 1px solid #50966c;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+}
+button.link:hover {
+  background: #226b47;
+}
+form.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.welcome {
+  background: #207a4e;
+  padding: 28px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+.welcome h2 {
+  margin: 8px 0;
+}
+.welcome p {
+  margin: 0;
+  color: #e0f4e7;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+}
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 13px 12px;
+  text-align: left;
+}
+th {
+  background: #224532;
+  color: #c9e8d4;
+  font-size: 0.85rem;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+.ok {
+  color: #80e5a8;
+  font-weight: bold;
+}
+.error {
+  color: #ffaaa3;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.auth-layout .hint:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 650px) {
+  nav {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  nav b {
+    width: 100%;
+  }
+  nav .right {
+    margin-left: 0;
+  }
+  main {
+    margin: 24px auto;
+    padding: 0 14px;
+  }
+  .auth-layout {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+  }
+  .auth-brand,
+  .auth-layout .card,
+  .card {
+    padding: 24px;
+  }
+  .brand-mark {
+    margin-bottom: 12px;
+  }
+  .welcome {
+    padding: 20px;
+  }
+}
