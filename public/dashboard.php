@@ -5,9 +5,22 @@ require_login();
 
 page_header('Dashboard');
 ?>
-<div class="card dashboard-card">
+<div class="dashboard-card">
   <div class="welcome"><small>YOUR WORKSPACE</small><h2>Welcome, <?= e($_SESSION['username']) ?></h2>
   <p>Your role: <b><?= e(current_role()) ?></b></p></div>
+  <div class="dashboard-stats">
+    <section class="card dashboard-stat">
+      <small>ACCOUNT</small>
+      <h2><?= e($_SESSION['username']) ?></h2>
+      <p>Role: <?= e(current_role()) ?></p>
+    </section>
+    <section class="card dashboard-stat">
+      <small>SECURITY</small>
+      <h2>Authenticated</h2>
+      <p>Role-based access control</p>
+    </section>
+  </div>
+  <section class="card dashboard-permissions">
   <h3>Access permissions</h3>
   <div class="table-wrap"><table>
     <tr><th>Page</th><th>Who can open it</th><th>You</th></tr>
@@ -20,5 +33,6 @@ page_header('Dashboard');
         <?= current_role() === 'admin' ? 'allowed' : 'denied' ?></td></tr>
   </table></div>
   <p class="hint">Try typing staff.php or admin.php in the address bar. The server checks your role on every page, not just in the menu.</p>
+  </section>
 </div>
 <?php page_footer();

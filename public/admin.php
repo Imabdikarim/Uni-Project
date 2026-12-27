@@ -25,8 +25,10 @@ $users = db()->query("SELECT id, username, role, created_at FROM users ORDER BY 
 
 page_header('Admin');
 ?>
-<div class="card admin-card">
-  <h2>Admin area: manage roles</h2>
+<div class="admin-card">
+  <div class="welcome"><small>ADMIN WORKSPACE</small><h2>User management</h2><p>Manage users and access privileges.</p></div>
+  <section class="card dashboard-permissions">
+  <h3>Manage roles</h3>
   <?php if ($msg): ?><p class="ok"><?= e($msg) ?></p><?php endif; ?>
   <div class="table-wrap"><table>
     <tr><th>ID</th><th>Username</th><th>Role</th><th>Created</th><th>Change role</th></tr>
@@ -51,5 +53,6 @@ page_header('Admin');
     </tr>
     <?php endforeach; ?>
   </table></div>
+  </section>
 </div>
 <?php page_footer();
