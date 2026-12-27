@@ -255,3 +255,211 @@ tr:last-child td {
     padding: 20px;
   }
 }
+
+/* Authenticated workspace pages */
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 250px;
+  padding: 32px 20px;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 10px;
+  border: 0;
+  overflow-y: auto;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav b {
+  margin: 0 0 30px;
+  font-size: 1.15rem;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav a {
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav a:hover,
+body:has(.dashboard-card) nav a[href="dashboard.php"],
+body:has(.admin-card) nav a[href="admin.php"],
+body:has(.staff-card) nav a[href="staff.php"] {
+  background: #2a8056;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav .right {
+  margin: auto 0 0;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav form,
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav button {
+  width: 100%;
+}
+body:has(:is(.dashboard-card, .admin-card, .staff-card)) main {
+  max-width: 1200px;
+  margin: 0 0 0 250px;
+  padding: 48px 36px;
+}
+.dashboard-card .welcome {
+  padding: 36px;
+}
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.dashboard-stat h2 {
+  margin: 12px 0 6px;
+  font-size: 1.5rem;
+  color: #80e5a8;
+  overflow-wrap: anywhere;
+}
+.dashboard-stat p {
+  margin: 0;
+  color: var(--muted);
+}
+.dashboard-permissions h3 {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 16px;
+  }
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav b {
+    width: 100%;
+    margin: 0;
+  }
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav .right {
+    margin: 0;
+  }
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav form,
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) nav button {
+    width: auto;
+  }
+  body:has(:is(.dashboard-card, .admin-card, .staff-card)) main {
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .dashboard-card .welcome {
+    padding: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-card .welcome,
+.staff-card .welcome {
+  padding: 36px;
+}
+.admin-card table {
+  min-width: 680px;
+}
+.admin-card td form {
+  flex-wrap: nowrap;
+}
+.permission-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.permission-row:last-child {
+  border-bottom: 0;
+}
+.staff-content {
+  margin-top: 24px;
+}
+.staff-content h3 {
+  margin-top: 0;
+}
+.staff-content p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .admin-card .welcome,
+  .staff-card .welcome {
+    padding: 24px;
+  }
+}
+
+/* Full-screen authentication pages. */
+body:has(:is(.login-page, .register-page)) nav {
+  display: none;
+}
+body:has(:is(.login-page, .register-page)) main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+:is(.login-page, .register-page).auth-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: 1fr 1fr;
+}
+:is(.login-page, .register-page) .auth-brand {
+  padding: clamp(32px, 8vw, 120px);
+  background: #176b45;
+}
+:is(.login-page, .register-page) .auth-brand h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 600px;
+}
+:is(.login-page, .register-page) .login-card {
+  background: #101713;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(28px, 7vw, 120px);
+}
+:is(.login-page, .register-page) .login-card > * {
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+:is(.login-page, .register-page) .login-card h2 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin-bottom: 8px;
+}
+:is(.login-page, .register-page) .login-card input {
+  padding: 14px;
+}
+:is(.login-page, .register-page) .login-card button {
+  padding: 14px;
+}
+.login-page .login-card > .hint:last-child {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  :is(.login-page, .register-page).auth-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  :is(.login-page, .register-page) .auth-brand {
+    padding: 32px 24px;
+  }
+  :is(.login-page, .register-page) .auth-brand h1 {
+    font-size: 2rem;
+    margin-top: 8px;
+  }
+  :is(.login-page, .register-page) .auth-brand p {
+    margin-bottom: 0;
+  }
+  :is(.login-page, .register-page) .login-card {
+    padding: 36px 24px;
+  }
+}

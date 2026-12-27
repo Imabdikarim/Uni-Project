@@ -29,9 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('Register');
 ?>
-<div class="auth-layout">
+<div class="auth-layout register-page">
   <aside class="auth-brand"><span class="brand-mark" aria-hidden="true">&#10003;</span><small>OS SECURITY</small><h1>Your secure workspace.</h1><p>Operating System Security &amp; Access Control</p></aside>
-<div class="card register-card">
+<div class="login-card register-card">
   <h2>Create an account</h2>
   <p class="hint">Join the secure workspace.</p>
   <?php if ($error): ?><p class="error"><?= e($error) ?></p><?php endif; ?>
